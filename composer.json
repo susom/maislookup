@@ -1,11 +1,11 @@
 {
     "require": {
         "google/cloud-secret-manager": "^2.1",
-        "guzzlehttp/guzzle": "7.9.3",
-        "guzzlehttp/promises": "2.2.0",
-        "guzzlehttp/psr7": "2.7.1",
-        "google/auth": "1.47.1",
-        "firebase/php-jwt": "6.11.1",
+        "guzzlehttp/guzzle": "^7.17.1",
+        "guzzlehttp/promises": "^2.6.2",
+        "guzzlehttp/psr7": "^2.13.6",
+        "google/auth": "^1.55.3",
+        "firebase/php-jwt": "^7.2.2",
         "coenjacobs/mozart": "^0.7"
     },
     "extra": {
@@ -39,12 +39,12 @@
     },
     "scripts": {
         "post-install-cmd": [
-            "vendor/bin/mozart compose",
+            "@php -d error_reporting=\"E_ALL & ~E_DEPRECATED\" vendor/bin/mozart compose",
             "@php bin/patch-vendor-references.php",
             "composer dump-autoload"
         ],
         "post-update-cmd": [
-            "vendor/bin/mozart compose",
+            "@php -d error_reporting=\"E_ALL & ~E_DEPRECATED\" vendor/bin/mozart compose",
             "@php bin/patch-vendor-references.php",
             "composer dump-autoload"
         ]
